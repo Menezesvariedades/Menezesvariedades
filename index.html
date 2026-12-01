@@ -412,6 +412,13 @@
       color: var(--rosa-escuro);
     }
 
+    .produto-preco {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--rosa-escuro);
+      margin-bottom: 4px;
+    }
+
     .produto-sub {
       font-size: 14px;
       color: var(--texto-sec);
@@ -910,6 +917,7 @@
     <div class="modal-corpo">
       <img id="modal-img" src="" alt="" width="800" height="800" class="modal-foto" />
       <div class="modal-detalhes">
+        <p id="modal-preco" class="produto-preco"></p>
         <p id="modal-ref" class="modal-ref"></p>
         <div id="modal-tamanhos" class="tamanhos-wrap"></div>
         <a id="modal-wa-link" href="#" class="btn btn-full" target="_blank" rel="noopener noreferrer">Pedir no WhatsApp</a>
@@ -933,6 +941,7 @@
       {
         nome: 'Chinelo Luxo Fem. 100% EVA - Branca',
         modeloBase: 'Chinelo Luxo Fem. 100% EVA',
+        preco: 'R$ 74,90',
         grupo: 'branca',
         ref: 'F5003',
         imagem: 'chinelo-luxo-branca.jpg',
@@ -947,6 +956,7 @@
       {
         nome: 'Chinelo Feminino 100% EVA - Areia',
         modeloBase: 'Chinelo Feminino 100% EVA',
+        preco: 'R$ 74,90',
         grupo: 'bege',
         ref: 'F5003',
         imagem: 'chinelo-eva-areia.jpg',
@@ -961,6 +971,7 @@
       {
         nome: 'Chinelo Fem. c/ Corrente - Preta',
         modeloBase: 'Chinelo Fem. c/ Corrente',
+        preco: 'R$ 74,90',
         grupo: 'preta',
         ref: 'W2619',
         imagem: 'chinelo-corrente-preta.jpg',
@@ -976,6 +987,7 @@
       {
         nome: 'Chinelo Fem. c/ Corrente - Café',
         modeloBase: 'Chinelo Fem. c/ Corrente',
+        preco: 'R$ 74,90',
         grupo: 'bege',
         ref: 'W2619',
         imagem: 'chinelo-corrente-cafe.jpg',
@@ -991,6 +1003,7 @@
       {
         nome: 'Chinelo Fem. 100% EVA - Khaky',
         modeloBase: 'Chinelo Fem. 100% EVA',
+        preco: 'R$ 69,90',
         grupo: 'bege',
         ref: 'W2630',
         imagem: 'chinelo-eva-khaky-corrente.jpg',
@@ -1007,6 +1020,7 @@
       {
         nome: 'Chinelo Feminino 100% EVA - Khaky Trançado',
         modeloBase: 'Chinelo Fem. 100% EVA Trançado',
+        preco: 'R$ 69,90',
         grupo: 'bege',
         ref: '',
         imagem: 'chinelo-eva-khaky-trancado.jpg',
@@ -1018,6 +1032,7 @@
       {
         nome: 'Chinelo Fem. Preto',
         modeloBase: 'Chinelo Fem. Fivelas',
+        preco: 'R$ 69,90',
         grupo: 'preta',
         ref: 'W2622',
         imagem: 'chinelo-fem-preto-fivelas.jpg',
@@ -1033,6 +1048,7 @@
       {
         nome: 'Babuche Feminino Preta',
         modeloBase: 'Babuche Feminino',
+        preco: 'R$ 69,90',
         grupo: 'preta',
         ref: 'F2607',
         imagem: 'babuche-feminino-preta.jpg',
@@ -1050,6 +1066,7 @@
       {
         nome: 'Babuche Masc. Adulto - Preta',
         modeloBase: 'Babuche Masc. Adulto',
+        preco: 'R$ 69,90',
         grupo: 'preta',
         ref: 'M1978',
         imagem: 'babuche-masc-adulto-preta.jpg',
@@ -1066,6 +1083,7 @@
       {
         nome: 'Babuche Baby Nude',
         modeloBase: 'Babuche Baby',
+        preco: 'R$ 64,90',
         grupo: 'bege',
         ref: 'K1003',
         imagem: 'babuche-baby-nude.jpg',
@@ -1082,6 +1100,7 @@
       {
         nome: 'Babuche Infantil Azul',
         modeloBase: 'Babuche Infantil',
+        preco: 'R$ 64,90',
         grupo: 'colorida',
         ref: 'K1001',
         imagem: 'babuche-infantil-azul.jpg',
@@ -1098,6 +1117,7 @@
       {
         nome: 'Babuche Infantil Preta',
         modeloBase: 'Babuche Infantil',
+        preco: 'R$ 64,90',
         grupo: 'preta',
         ref: 'K1001',
         imagem: 'babuche-infantil-preta.jpg',
@@ -1114,6 +1134,7 @@
       {
         nome: 'Babuche Infantil Unissex',
         modeloBase: 'Babuche Infantil Unissex',
+        preco: 'R$ 64,90',
         grupo: 'preta',
         ref: 'K1001',
         imagem: 'babuche-infantil-unissex.jpg',
@@ -1230,7 +1251,7 @@
     }
 
     function gerarMensagemFamoso(nomeFamoso) {
-      return 'Oi! Quero ver ' + nomeFamoso + ' da seção Os Famosos. Tem disponível?';
+      return 'Oi! Quero consultar preço e disponibilidade de ' + nomeFamoso + ' (Os Famosos).';
     }
 
     function substituirFotoPorBloco(imgEl, textoFallback) {
@@ -1324,6 +1345,7 @@
 
       var titulo = document.getElementById('modal-titulo');
       var img = document.getElementById('modal-img');
+      var precoEl = document.getElementById('modal-preco');
       var refEl = document.getElementById('modal-ref');
       var tamanhosWrap = document.getElementById('modal-tamanhos');
       var waLink = document.getElementById('modal-wa-link');
@@ -1336,6 +1358,10 @@
       }
 
       if (titulo) titulo.textContent = produto.nome;
+      if (precoEl) {
+        precoEl.textContent = produto.preco || '';
+        precoEl.hidden = !produto.preco;
+      }
       if (img) {
         img.src = produto.imagem;
         img.alt = produto.nome + (produto.ref ? ' (ref. ' + produto.ref + ')' : '');
@@ -1376,11 +1402,16 @@
 
       var titulo = document.getElementById('modal-titulo');
       var img = document.getElementById('modal-img');
+      var precoEl = document.getElementById('modal-preco');
       var refEl = document.getElementById('modal-ref');
       var tamanhosWrap = document.getElementById('modal-tamanhos');
       var waLink = document.getElementById('modal-wa-link');
 
       if (titulo) titulo.textContent = famoso.nome;
+      if (precoEl) {
+        precoEl.textContent = '';
+        precoEl.hidden = true;
+      }
       if (img) {
         img.src = famoso.imagem;
         img.alt = famoso.nome;
@@ -1394,7 +1425,7 @@
       }
       if (waLink) {
         waLink.href = gerarLinkWhatsApp(gerarMensagemFamoso(famoso.nome));
-        waLink.textContent = 'Pedir no WhatsApp';
+        waLink.textContent = 'Consultar preço e disponibilidade';
       }
 
       if (typeof dialog.showModal === 'function') {
@@ -1476,6 +1507,10 @@
           });
           nome.appendChild(nomeBtn);
 
+          var preco = document.createElement('p');
+          preco.className = 'produto-preco';
+          preco.textContent = produto.preco;
+
           var sub = document.createElement('p');
           sub.className = 'produto-sub';
           sub.textContent = produto.ref ? 'Ref. ' + produto.ref + ' · 100% EVA' : '100% EVA';
@@ -1495,6 +1530,7 @@
 
           item.appendChild(imgBtn);
           item.appendChild(nome);
+          item.appendChild(preco);
           item.appendChild(sub);
           item.appendChild(tamanhos);
           item.appendChild(link);
@@ -1553,8 +1589,8 @@
           link.href = gerarLinkWhatsApp(gerarMensagemFamoso(famoso.nome));
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.textContent = 'Pedir no WhatsApp';
-          link.setAttribute('aria-label', 'Pedir ' + famoso.nome + ' no WhatsApp');
+          link.textContent = 'Consultar preço e disponibilidade';
+          link.setAttribute('aria-label', 'Consultar preço e disponibilidade de ' + famoso.nome + ' no WhatsApp');
 
           item.appendChild(imgBtn);
           item.appendChild(nome);
